@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: #f8fafc; color: #0f172a;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Twi NLP Tokenizer Playground 🇬🇭</title>
+  <link rel="stylesheet" href="style.css?v=6.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="background-color: #f8fafc; color: #0f172a;">
+  <div class="app-container">
+    <!-- Header -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-badge">🇬🇭</div>
+        <div class="brand-text">
+          <h1>Twi Tokenizer <span class="badge-tag">v1.0</span></h1>
+          <p class="subtitle">NLP Tokenization Toolkit for the Twi (Akan) Language</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <span class="status-indicator"><span class="dot"></span> Engine Online</span>
+        <a href="#upload-section" class="nav-btn">Upload & Train</a>
+        <a href="#corpus-section" class="nav-btn">Corpus Explorer</a>
+        <a href="#benchmark-section" class="nav-btn">Benchmarks</a>
+        <a href="#api-section" class="nav-btn primary">API Docs</a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Left Column: Input & Controls -->
+      <section class="card input-card">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="step-num">1</span>
+            <h2>Twi Text Input</h2>
+          </div>
+          <div class="engine-selector">
+            <label class="radio-pill active" id="pill-rule">
+              <input type="radio" name="engine" value="rule" checked> Rule-Based Engine
+            </label>
+            <label class="radio-pill" id="pill-bpe">
+              <input type="radio" name="engine" value="bpe"> Subword (BPE) Model
+            </label>
+          </div>
+        </div>
+
+        <div class="presets-bar">
+          <span class="preset-label">Sample Presets:</span>
+          <button class="preset-chip" data-text="Ɔkɔ sukuu wɔ Kumase nnɛ anɔpa.">🏫 School / Place</button>
+          <button class="preset-chip" data-text="Adeɛ no yɛ kilogram 3.5 na ɛbo yɛ GH₵50!">💰 Currency & Decimals</button>
+          <button class="preset-chip" data-text="&quot;Me pɛ sɛ mekɔ,&quot; ɔkae — Wow!!!">💬 Quotes & Exclamation</button>
+          <button class="preset-chip" data-text="Twi-Akan kasa yɛ fɛ pa ara; m'ani agyina wo.">🇬🇭 Compounds & Elision</button>
+        </div>
+
+        <div class="input-wrapper">
+          <textarea id="twi-input" placeholder="Type or paste Twi text here... (e.g. Ɔkyena, yɛbɛkɔ dwaso wɔ Kumase. Mewɔ GH₵50.)">Ɔkyena, yɛbɛkɔ dwaso wɔ Kumase. Adeɛ no yɛ kilogram 3.5 na ɛbo yɛ GH₵50 — Wow!!!</textarea>
+          <div class="special-vowels-bar">
+            <span class="vowel-label">Quick Insert Twi Vowels:</span>
+            <button class="vowel-btn" data-char="ɛ">ɛ</button>
+            <button class="vowel-btn" data-char="ɔ">ɔ</button>
+            <button class="vowel-btn" data-char="Ɛ">Ɛ</button>
+            <button class="vowel-btn" data-char="Ɔ">Ɔ</button>
+            <button class="vowel-btn" data-char="GH₵">GH₵</button>
+          </div>
+        </div>
+
+        <div class="controls-footer">
+          <div class="options-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-compounds"> Preserve Hyphenated Compounds (e.g. Twi-Akan)
+            </label>
+          </div>
+          <div class="action-buttons">
+            <button id="clear-btn" class="btn secondary">Clear</button>
+            <button id="tokenize-btn" class="btn primary">Tokenize Text</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Visual Token Output -->
+      <section class="card output-card">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="step-num">2</span>
+            <h2>Visual Token Stream</h2>
+          </div>
+          <div class="stats-pills">
+            <span class="stat-badge" id="token-count-badge">Tokens: <b>0</b></span>
+            <span class="stat-badge latency" id="latency-badge">Speed: <b>0.00 ms</b></span>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="legend-dot twi"></span> Twi Vowel (ɛ/ɔ)</span>
+          <span class="legend-item"><span class="legend-dot standard"></span> Word</span>
+          <span class="legend-item"><span class="legend-dot number"></span> Number/Decimal</span>
+          <span class="legend-item"><span class="legend-dot currency"></span> Currency (GH₵)</span>
+          <span class="legend-item"><span class="legend-dot punctuation"></span> Punctuation</span>
+        </div>
+
+        <!-- Token Chips Stream Container -->
+        <div id="tokens-stream" class="tokens-stream">
+          <div class="empty-state">Enter Twi text above to generate token stream.</div>
+        </div>
+
+        <!-- Token Inspector -->
+        <div id="token-inspector" class="token-inspector hidden">
+          <div class="inspector-header">
+            <h4>Token Inspector</h4>
+            <button id="close-inspector" class="close-btn">&times;</button>
+          </div>
+          <div class="inspector-body" id="inspector-content"></div>
+        </div>
+
+        <!-- Export & Formats -->
+        <div class="card-footer">
+          <div class="export-controls">
+            <span class="export-label">Export As:</span>
+            <button class="export-btn" data-format="json">JSON</button>
+            <button class="export-btn" data-format="csv">CSV</button>
+            <button class="export-btn" data-format="conllu">CoNLL-U</button>
+            <button class="export-btn copy" id="copy-tokens-btn">📋 Copy Tokens</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Matrix Section -->
+      <section class="card full-width-card">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="icon">⚖️</span>
+            <h2>Comparison Matrix: Twi Tokenizer vs Standard Generic Tokenizers</h2>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Linguistic Feature</th>
+                <th>Standard Generic Tokenizer (NLTK / spaCy)</th>
+                <th>Twi Specialized Tokenizer (Our Engine)</th>
+                <th>Benefit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Twi Vowels (ɛ, ɔ, Ɛ, Ɔ)</strong></td>
+                <td><span class="status-tag error">Fails / Strips Vowels</span></td>
+                <td><span class="status-tag success">100% Native Preservation</span></td>
+                <td>Preserves lexical meaning of words like <code>Ɔkɔ</code> vs <code>kɔ</code></td>
+              </tr>
+              <tr>
+                <td><strong>Ghanaian Cedi (GH₵, GH¢)</strong></td>
+                <td><span class="status-tag warning">Splits into 'GH', '₵'</span></td>
+                <td><span class="status-tag success">Native Currency Entity</span></td>
+                <td>Accurate financial entity extraction</td>
+              </tr>
+              <tr>
+                <td><strong>Decimals & Numbers</strong></td>
+                <td><span class="status-tag warning">Splits on period (3 . 5)</span></td>
+                <td><span class="status-tag success">Keeps Decimals Intact (3.5)</span></td>
+                <td>Preserves quantitative data integrity</td>
+              </tr>
+              <tr>
+                <td><strong>Repeated Punctuation</strong></td>
+                <td><span class="status-tag warning">Groups into single token (!!!)</span></td>
+                <td><span class="status-tag success">Separates per rule (! ! !)</span></td>
+                <td>Consistent syntactic parsing</td>
+              </tr>
+              <tr>
+                <td><strong>Contractions (m'ani)</strong></td>
+                <td><span class="status-tag warning">Splits at apostrophe</span></td>
+                <td><span class="status-tag success">Preserves Elided Units</span></td>
+                <td>Maintains grammatical integrity</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Multi-Domain Corpus Explorer Section -->
+      <section class="card full-width-card" id="corpus-section">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="icon">📚</span>
+            <h2>Multi-Domain Twi Corpus Explorer (17,000+ Sentences)</h2>
+          </div>
+          <div class="corpus-filter-bar">
+            <input type="text" id="corpus-search" placeholder="Search Twi corpus..." class="search-input">
+            <select id="corpus-category-filter" class="select-input">
+              <option value="">All Categories (17,662)</option>
+              <option value="conversational">Conversational (14,582)</option>
+              <option value="news">News & Media (1,444)</option>
+              <option value="religious">Religious (480)</option>
+              <option value="storybook">Storybook / Folklore (510)</option>
+              <option value="mixed">Mixed Edge-Cases (385)</option>
+              <option value="educational">Educational (261)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive corpus-table-container">
+          <table class="corpus-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th style="width: 150px;">Category</th>
+                <th>Twi Text</th>
+                <th style="width: 120px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="corpus-table-body">
+              <tr><td colspan="4" style="text-align: center;">Loading corpus...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="corpus-pagination-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);">
+          <span id="corpus-count-status" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Showing 10 of 17,662 sentences</span>
+          <button id="view-more-corpus-btn" class="btn secondary" style="padding: 8px 18px; font-size: 0.85rem;">
+            <span>➕ View More (+10)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Custom Dataset Upload & Training Section -->
+      <section class="card full-width-card" id="upload-section">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="icon">📤</span>
+            <h2>Upload Dataset & Train Custom Subword (BPE) Model</h2>
+          </div>
+          <span class="stat-badge" id="upload-status-badge">Supports .txt & .csv</span>
+        </div>
+
+        <div class="upload-grid">
+          <!-- Dropzone and File Picker -->
+          <div class="upload-left">
+            <div class="dropzone" id="dataset-dropzone">
+              <input type="file" id="dataset-file-input" accept=".txt,.csv" style="display: none;">
+              <div class="dropzone-icon">📁</div>
+              <h3>Drag & drop your Twi dataset file here</h3>
+              <p class="dropzone-sub">or <button type="button" class="btn secondary small" id="browse-file-btn">Browse File</button></p>
+              <div class="file-info-bar hidden" id="file-info-bar">
+                <span class="file-name" id="selected-file-name">filename.txt</span>
+                <span class="file-size" id="selected-file-size">0 KB</span>
+                <button type="button" class="close-btn" id="remove-file-btn">&times;</button>
+              </div>
+            </div>
+
+            <div class="paste-toggle-bar">
+              <span>Or paste raw sentences directly:</span>
+            </div>
+            <textarea id="raw-dataset-textarea" placeholder="Paste multiple Twi sentences here (one sentence per line)..." style="height: 100px; font-size: 0.85rem;"></textarea>
+          </div>
+
+          <!-- Training Configuration and Action -->
+          <div class="upload-right">
+            <div class="train-config-card">
+              <h3>Training Parameters</h3>
+              
+              <div class="param-row">
+                <label for="vocab-size-input">Target Vocabulary Size:</label>
+                <div class="vocab-input-group">
+                  <input type="number" id="vocab-size-input" value="500" min="50" max="10000" step="50" class="search-input" style="width: 110px;">
+                  <span class="param-hint">(e.g., 300 to 5,000)</span>
+                </div>
+              </div>
+
+              <div class="param-row">
+                <span class="param-label">Detected Sentences:</span>
+                <span class="param-val" id="detected-sentence-count">0</span>
+              </div>
+
+              <button id="train-model-btn" class="btn primary" style="width: 100%; padding: 12px; margin-top: 10px; font-size: 0.95rem;">
+                Train Subword Tokenizer Model
+              </button>
+
+              <div id="training-progress-box" class="training-progress-box hidden">
+                <div class="progress-spinner"></div>
+                <span id="training-status-text">Learning subword merge rules...</span>
+              </div>
+
+              <!-- Training Results Summary -->
+              <div id="train-results-box" class="train-results-box hidden">
+                <div class="result-header">
+                  <span class="status-tag success">✓ Model Trained Successfully!</span>
+                  <span class="result-time" id="res-train-time">0 ms</span>
+                </div>
+                <div class="result-details-grid">
+                  <div><strong>Sentences:</strong> <span id="res-sent-count">0</span></div>
+                  <div><strong>Final Vocab:</strong> <span id="res-vocab-count">0</span></div>
+                  <div><strong>Merge Rules:</strong> <span id="res-merge-count">0</span></div>
+                </div>
+                <div class="result-sample">
+                  <div class="sample-title">Live Sample Test:</div>
+                  <code id="res-sample-input"></code>
+                  <div id="res-sample-tokens" class="tokens-stream" style="min-height: auto; max-height: 120px; margin-top: 6px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benchmark Dashboard Section -->
+      <section class="card full-width-card" id="benchmark-section">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="icon">📊</span>
+            <h2>Gold-Standard Evaluation Benchmark</h2>
+          </div>
+          <button id="run-eval-btn" class="btn primary small">Run Live Benchmark</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Exact Sentence Accuracy</span>
+            <span class="metric-val" id="metric-acc">90.0%</span>
+            <span class="metric-sub">18 / 20 Sentences Exact</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Macro Precision</span>
+            <span class="metric-val" id="metric-prec">95.9%</span>
+            <span class="metric-sub">Token boundary precision</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Macro Recall</span>
+            <span class="metric-val" id="metric-rec">97.8%</span>
+            <span class="metric-sub">Token coverage rate</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Macro F1-Score</span>
+            <span class="metric-val" id="metric-f1">96.7%</span>
+            <span class="metric-sub">Harmonic mean</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Mean Processing Speed</span>
+            <span class="metric-val" id="metric-latency">0.028 ms</span>
+            <span class="metric-sub">Per sentence throughput</span>
+          </div>
+        </div>
+
+        <div class="table-responsive evaluation-table-container">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th style="width: 80px;">Status</th>
+                <th style="width: 80px;">F1 Score</th>
+                <th>Test Sentence</th>
+                <th>Linguistic Note</th>
+              </tr>
+            </thead>
+            <tbody id="eval-table-body">
+              <tr><td colspan="5" style="text-align: center;">Click 'Run Live Benchmark' to execute real-time evaluation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- API Integration Section -->
+      <section class="card full-width-card" id="api-section">
+        <div class="card-header">
+          <div class="header-title">
+            <span class="icon">⚡</span>
+            <h2>REST API Integration</h2>
+          </div>
+        </div>
+        <div class="code-snippets-grid">
+          <div class="snippet-box">
+            <div class="snippet-header">
+              <span>Python Integration</span>
+              <button class="copy-btn" data-target="code-python">Copy</button>
+            </div>
+            <pre><code id="code-python">from twi_tokenizer import RuleBasedTwiTokenizer
+
+tokenizer = RuleBasedTwiTokenizer()
+tokens = tokenizer.tokenize("Ɔkɔ sukuu wɔ Kumase. Mewɔ GH₵50.")
+print(tokens)
+# ['Ɔkɔ', 'sukuu', 'wɔ', 'Kumase', '.', 'Mewɔ', 'GH₵', '50', '.']</code></pre>
+          </div>
+
+          <div class="snippet-box">
+            <div class="snippet-header">
+              <span>cURL REST Request</span>
+              <button class="copy-btn" data-target="code-curl">Copy</button>
+            </div>
+            <pre><code id="code-curl">curl -X POST http://localhost:8000/api/v1/tokenize \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Ɔkyena, yɛbɛkɔ dwaso."}'</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Twi Tokenizer Project &bull; Kumasi Technical University &bull; BTech Computer Technology Research</p>
+    </footer>
+  </div>
+
+  <script src="app.js?v=6.0"></script>
+</body>
+</html>

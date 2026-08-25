@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twi-tokenizer"
+version = "1.0.0"
+description = "A specialized Natural Language Processing (NLP) Tokenization toolkit for the Twi (Akan) language of Ghana."
+readme = "README.md"
+authors = [
+    { name = "Listowell Nana Gyasi", email = "listowell@example.com" }
+]
+license = { text = "MIT" }
+keywords = ["nlp", "twi", "akan", "ghana", "african-languages", "tokenizer", "subword", "bpe"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+ml = [
+    "tokenizers>=0.15.0",
+    "transformers>=4.30.0",
+]
+api = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.22.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pandas>=1.5.0",
+    "matplotlib>=3.6.0",
+    "httpx>=0.24.0",
+]
+
+[project.scripts]
+twi-tok = "twi_tokenizer.cli:main"

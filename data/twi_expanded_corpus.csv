@@ -1,0 +1,166 @@
+id,category,text
+1,conversational,Me din de Ama.
+2,conversational,Me din de Kofi.
+3,conversational,Wo din de sɛn?
+4,conversational,Ɛte sɛn?
+5,conversational,"Me ho yɛ, medaase."
+6,conversational,Medaase pa ara.
+7,conversational,Akwaaba ba fie!
+8,conversational,Yɛbɛhyia bio ɔkyena.
+9,conversational,Wo ho te sɛn wɔ adwuma mu?
+10,conversational,"Mepa wo kyɛw, boa me kakra."
+11,conversational,Ɛyɛ me anigye sɛ mahyia wo nnɛ.
+12,conversational,Me maame din de Akosua Mansa.
+13,conversational,Me papa yɛ ɔkyerɛkyerɛni wɔ Kumase.
+14,conversational,Yɛn nyinaa yɛ Ghanafo a yɛpɛ asomdwoe.
+15,conversational,Ɔkɔ sukuu anɔpa biara.
+16,conversational,Ɔba fie anwummerɛ bere a owia akɔtɔ.
+17,conversational,Mewɔ mpaboa foforo mmienu.
+18,conversational,"Me pɛ aduan pa ara, titiriw fufu ne nkwan."
+19,conversational,Me pɛ nsuo a ɛyɛ nwono.
+20,conversational,Yɛnkɔ dwaso nkɔtɔ nneɛma.
+21,conversational,Wobɛba ha anadwo yi anaa?
+22,conversational,Mepɛ sɛ mekɔ Kumase akɔsra me nananom.
+23,conversational,Kofi ne Ama yɛ nnamfo pa fi mmofraase.
+24,conversational,Ɛnnɛ yɛ Memeneda fɛfɛɛfɛ.
+25,conversational,Ɔkyena yɛ Kwasiada a yɛbɛkɔ asɔre.
+26,conversational,Me nua barima kɔɔ Accra nnansa yi.
+27,conversational,Nnipa bebree wɔ dwaso no so nnɛ.
+28,conversational,Sika no nyinaa wɔ me bag mu.
+29,conversational,Me sukuufoɔ nyinaa bɔ me din anigye so.
+30,conversational,Woate asɛm a esii nnɛra anadwo no?
+31,conversational,"Kɔ baabiara a wobɛkɔ no, bɔ wo ho ban."
+32,conversational,M'ani agyina wo papaapa wɔ ha.
+33,conversational,W'adwuma no rekɔ so yiye anaa?
+34,conversational,Yɛnkɔ fie ansa na osuo atɔ.
+35,conversational,Ma me nsuo kakra ma mennom.
+36,conversational,Woawie aduane no di dedaw?
+37,conversational,"Aane, mawie nti yɛbɛtumi akɔ seesei ara."
+38,conversational,"Dabi, menwiei nti twɛn me kakra."
+39,conversational,Ɛhefa na wowɔ seesei ara?
+40,conversational,Mewɔ fie a merekasa kyerɛ me maame.
+41,conversational,Bɔ mmɔden na bra ntɛm pa ara.
+42,conversational,"Yoo, mɛbɔ mmɔden aba ansa na owia atɔ."
+43,conversational,Adwuma no yɛ den nanso ɛbɛwie yiye.
+44,conversational,"Mo mmofra, monnyae dede yɛ wɔ dan no mu."
+45,conversational,Bra ha na bɛgye wo sika.
+46,conversational,Ɔbaa yi nim kasa pa ara.
+47,conversational,Yɛbɛkɔ fie anwummerɛ yi.
+48,conversational,Kofi kɔtɔɔ nnuaba wɔ kwan no so.
+49,conversational,Ama nso kɔɔ nsuo anɔpaheche.
+50,conversational,Yɛda Nyame ase sɛ yɛate yɛn ho bio nnɛ.
+51,news,Ghana aban asi kwan foforo a ɛfa Kumase kɔ Accra.
+52,news,Nnwomkro akuo bi bɛba Kumase nnansa yi abɛto nnwom.
+53,news,Sikakorabea foforo ada ho wɔ Nkran man mu.
+54,news,Nkurɔfoɔ pii kaa wɔn adwene fa sikasɛm nhyehyɛe no ho.
+55,news,Ɔmanpanin no yɛɛ ɔkasa titiriw wɔ nnɛ anɔpa afahyɛ no ase.
+56,news,Adwuma foforo bebree bɛba ɔman no mu ama mmabun.
+57,news,Ɛsono adwene a nnipa no wɔ fa akwanhyia a esii no ho.
+58,news,Aban no asi nhyehyɛe foforo ama akuafo de aboa wɔn kuayɛ.
+59,news,Kwan a wɔsi foforo no bɛboa akwantufo pii a wɔtu kwan daa.
+60,news,Adwumayɛfo pii bɛnya adwuma foforo wɔ nneɛma yɛbea hɔ.
+61,news,Sukuu foforo a wɔabue ada ho wɔ Ashanti Mantam mu.
+62,news,Nsuo a ɛtɔɔ nnɛra no maa nsuyiri baa nkurow akɛse mu.
+63,news,Aban no de sika bɛboa ayaresabea ahodoɔ wɔ mpesua no mu.
+64,news,Ɔhene no maa ɔkasa a ɛhyɛ nkuran wɔ dwaso kɛse no mu.
+65,news,Nnipa a wɔwɔ kurow yi so ma wɔn ho anigye wɔ asomdwoe ho.
+66,news,Ayaresabea panyin no kyerɛɛ sɛ nnuruyɛfo foforo bɛba adwumayɛ mu.
+67,news,Kuayɛfo pii anya aban mmoa wɔ aburoo ne kookoo dua mu.
+68,news,Sikakorabea Kɛse no ato nsa afrɛ adwumawuranom nyinaa.
+69,news,Amammerɛ afahyɛ kɛse bi bɛkɔ so wɔ Manhyia Ahemfie.
+70,news,"Kwan a ɛda Sunyani ne Techiman ntam no, wɔasan asiesie."
+71,news,Mmarahyɛbadwafo no hyiae nnɛ kaa ɔman no sika ho asɛm.
+72,news,Akwantuo nkrataa foforo no bɛba aban intanɛt so ntɛm.
+73,news,Ghana Kookoo Board de akatua foforo ato dwa ama akuafo.
+74,news,Ahoɔden adwumakuo no rehyɛ banyin ne mmaa nkuran wɔ nsi ho.
+75,news,Sikasɛm ho animdefo kyerɛ sɛ Ghana dodoɔ bɛnya nkɔso.
+76,religious,"Onyankopɔn dɔ wiase ampa, ma ɔde ne Ba a ɔwoo no koro no mae."
+77,religious,Yesu ne Agyenkwa a ɔbɛgyee wiase nyinaa fii bɔne mu.
+78,religious,Momma yɛnkamfo Awurade efisɛ ne dɔ tim hɔ daa.
+79,religious,Onyame ne yɛn boafo ne yɛn guankɔbea wɔ ahohia bere mu.
+80,religious,Nyame nhyira wo ne wo fiefo nyinaa wɔ ne papayɛ mu.
+81,religious,Bɔhyɛ a Onyankopɔn hyɛe no yɛ nokware a enhinhim da.
+82,religious,Wɔka sɛ Onyankopɔn wɔ hɔ daa na ɔte ne mma mpaebɔ.
+83,religious,Kristofo kɔ asɔredan mu anɔpa biara kɔsom wɔ honhom mu.
+84,religious,"Yɛsom Onyankopɔn wɔ gyidi, anidaso ne ɔdɔ kɛse mu."
+85,religious,Ɔsofo no kaa asɛmpa no kyerɛɛ nnipa a wɔahyia no nyinaa.
+86,religious,Wɔbɔ mpae ansa na wɔadidi anaasɛ wɔakɔda anadwo.
+87,religious,Kyerɛwsɛm Kronkron no kyerɛ sɛ ɔdɔ kɛse sene ade nyinaa.
+88,religious,Nyame adom wɔ hɔ ma obiara a ɔbɛba ne nkyɛn wɔ nokware mu.
+89,religious,Yɛde yɛn ho ne yɛn kra nyinaa ma Awurade.
+90,religious,Kristo wuo no maa yɛn bɔne so fafiri ne nkwa foforo.
+91,religious,"Awurade ne me hwɛfo, hwee renhia me da."
+92,religious,"Ɔma meda wura mono mu, na ɔde me kɔ nsu a ɛho dwo ho."
+93,religious,"Sɛ menam owu sum kabii mu mpo a, minsuro bɔne biara."
+94,religious,Wo poma ne wo nanhotoma na ɛkyekye me werɛ daa.
+95,religious,Woato pon ama me wɔ m'atamfo anim.
+96,religious,"Wode ngo asra me ti, na me kuruwa ayɛ ma abu so."
+97,religious,"Ampa, papayɛ ne mmɔborohunu bɛdi m'akyi me nkwa nna nyinaa."
+98,religious,Na mɛtena Awurade fi hɔ daa a enni awiei.
+99,religious,Nyame asɛm yɛ kanea ma me nan ne hann ma me kwan.
+100,religious,Monsrɛ na wɔbɛma mo; monhwehwɛ na mobɛhunu.
+101,educational,Sukuufo sua nhoma anɔpa biara de nya nimdeɛ kɛse.
+102,educational,Ɔkyerɛkyerɛni no kyerɛkyerɛ mmofra no Twi kasa mmara ne akenkan.
+103,educational,"Yɛsua akontabuo, abɔde mu nyansapɛ ne Twi kasa wɔ sukuu mu."
+104,educational,Nhoma yi kyerɛ Twi kasa nnyegyeɛ ne akyerɛw kwan pa.
+105,educational,Sukuu no wɔ akyerɛkyerɛfo a wɔwɔ nimdeɛ ne ayamye.
+106,educational,Abakɔsɛm ho adesua boa ma yɛhunu baabi a yɛn nananom fi bae.
+107,educational,Mmofra no sua akenkan ne akyerɛw anɔpa biara wɔ sukuudan mu.
+108,educational,Ɔkyerɛkyerɛni no kyerɛɛ nkyerɛase pa fa Akan atetesɛm ho.
+109,educational,Nkrataa ne nhoma akenkan ho hia adesuafo nyinaa nkɔso.
+110,educational,Wɔkyerɛkyerɛ kasa nhyehyɛe ne mmara wɔ ntoaso sukuu mu.
+111,educational,Yɛsua kasa ahodoɔ pii wɔ Ghana sukuu ahodoɔ mu.
+112,educational,Adesuafo bɛyɛ sɔhwɛ kɛse no ɔkyena anɔpaheche.
+113,educational,Nhoma akenkan boa nimdeɛ nkɔso ne adwenemteɛ.
+114,educational,Sukuu panyin no bɔɔ mmara foforo fa sukuufo asoɔden ho.
+115,educational,Twi kasa yɛ Ghana kasa titriw a ɛwɔ akyerɛw nhyehyɛe pa.
+116,educational,Akanfo nkabom ne anuanom dɔ yɛ biribi a ɛho hia wɔ amammerɛ mu.
+117,educational,Abɔde mu nyansapɛ kyerɛkyerɛ sɛnea ewiem nsakrae si kɔ so.
+118,educational,Mfididwuma ho adesua reba Ghana sukuu ahodoɔ pii mu.
+119,educational,Intanɛt ne kɔmputa sua boa ma adesuafo nya amanneɛbɔ ntɛm.
+120,educational,Akenkan pa ma adwene mu da hɔ na ɛbue kwan foforo pii.
+121,educational,Asante Twi ne Akuapem Twi nyinaa yɛ Akan kasa mman titriw.
+122,educational,Nsɛmfua nkabom ne kasamu nhyehyɛe yɛ ade a ɛho hia wɔ Twi mu.
+123,educational,Sukuufo bɔ mmɔden sua Akan anansesɛm ne nsɛnkyerɛnne.
+124,educational,Adwumaden ne nimdeɛ na ɛde nkunimdie ba asetena mu.
+125,educational,Ɔkyerɛkyerɛfo pa te sɛ kanea a ɛhyerɛn wɔ sum mu.
+126,storybook,Ɛda bi na aboa bi te kwaeɛ kɛse bi mu a wɔfrɛ no Ananse.
+127,storybook,Kwaeɛ no mu na anansesɛm no nyinaa fii aseɛ tete mmerɛ mu.
+128,storybook,Sikani kɛse bi tenaa kurow fɛfɛɛfɛ bi mu a na ɔwɔ sika pii.
+129,storybook,Ɔbaa panin bi wɔ akyerɛkyerɛ pa a na mmofra nyinaa pɛ n'asɛm.
+130,storybook,Abofra ketewa bi kɔɔ afuo mu anɔpa kɔhwehwɛ nnuaba.
+131,storybook,Ɔkraman ne Odwan yɛɛ nnamfo pa nanso akyiri yi wɔtetew mu.
+132,storybook,Anansesɛm yi kyerɛ nyansa ne ntease a ɛho hia wɔ mmofra abrabɔ mu.
+133,storybook,"Sɛnea anansesɛm no kɔɔ so no, nnipa no nyinaa huu Ananse nyansa."
+134,storybook,Kraman no dii aboa foforo no akyi kɔpem sɛ owia kɔtɔe.
+135,storybook,Wɔn abusua nyinaa hyiaa fie hɔ anwummerɛ bɛtiee atetesɛm.
+136,storybook,Ananse kɔɔ Onyankopɔn nkyɛn kɔsrɛɛ nyansa kotokuo no.
+137,storybook,Ɔde nyansa no guu toaa mu na ɔbɔɔ mmɔden sɛ ɔde bɛforo dua kɛse.
+138,storybook,"Bere a ɔreforo dua no, ne ba Ntikuma ka kyerɛɛ no kwan pa a ɔmfa so."
+139,storybook,Ananse bo fuwii ma ɔtoow toaa no twenee fam ma nyansa hwetei.
+140,storybook,Ɛno nti na nnipa nyinaa anya nyansa kakra kakra no.
+141,storybook,Ɔsebɔ kɔɔ ahayɔ na ɔkɔtoow aboa bi a ne ho yɛ fɛ.
+142,storybook,Apataprɛ ne Asantrokofi kɔɔ nsuo ho kɔhunuu nwonwade bi.
+143,storybook,"Tete mmere mu no, na mmoa nyinaa tumi kasa sɛ nnipa pɛpɛɛpɛ."
+144,storybook,Ɔhene no bɔɔ dawuro frɛɛ kuromfo nyinaa baa ahemfie hɔ.
+145,storybook,Obiara antumi anni mmarimaa no agoru no mu nkunim da.
+146,mixed,Me pɛ aduan; ɛyɛ me anigye pa ara!
+147,mixed,Wo ho te sɛn? ɔbisaa no bere a ɔbaa fie no.
+148,mixed,Adeɛ 3.5 kilogram na wɔtɔɔ no wɔ dwaso no ase.
+149,mixed,"""Wobɛtumi aboa me? Aane, mɛboa wo,"" ɔkae."
+150,mixed,"Ɛnne! Ɔdɔ, ɛyɛ nokware a enhinhim da."
+151,mixed,Sika no yɛ GH₵50 pɛ ansa na yɛakɔ.
+152,mixed,Mewɔ GH¢ 1200.50 wɔ me sikakorabea akawnt mu.
+153,mixed,Twi-Akan kasa yɛ fɛ pa ara — yɛn nyinaa nim saa.
+154,mixed,M'ani agyina me maame a ɔwɔ Kumase no.
+155,mixed,"""Bra ha ntɛm!"" ɔteaam se: Wow!!!"
+156,mixed,Dr. Mensah kɔɔ ayaresabea no kɔhwɛɛ ayarefo 40.
+157,mixed,Wɔkyerɛɛ no [Ama] sɛ ɔnkɔ na wansan amma bio.
+158,mixed,Ɔkɔɔ fie — nanso anansesɛm no ammoa no hwee.
+159,mixed,Metwɛn wo... nanso woamma ntɛm sɛnea wobɔɔ bɔ no.
+160,mixed,Nnipa 250 na wɔbaa nhyiamu no ase nnɛ anɔpa.
+161,mixed,Ntoma no bo yɛ GH₵ 85.00 pɛ na wɔtɔn.
+162,mixed,Adeɛ no mu duru yɛ gram 12.75 pɛpɛɛpɛ.
+163,mixed,"""Ɛnnɛ yɛ Memeneda,"" Kofi kae; ""Ɔkyena yɛ Kwasiada."""
+164,mixed,"Abofra no bisaa sɛ: ""Hwan na ɔbaa ha anadwo?"""
+165,mixed,"Yesu ka kyerɛɛ wɔn sɛ: ""Monkɔ wiase nyinaa kɔka asɛmpa no."""

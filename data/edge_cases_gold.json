@@ -1,0 +1,269 @@
+[
+  {
+    "id": "E1",
+    "note": "decimal number should stay whole",
+    "text": "Adeɛ no yɛ kilogram 3.5.",
+    "gold_tokens": [
+      "Adeɛ",
+      "no",
+      "yɛ",
+      "kilogram",
+      "3.5",
+      "."
+    ]
+  },
+  {
+    "id": "E2",
+    "note": "hyphenated compound word - rule-based tokenizer splits at the hyphen, which a human annotator may prefer to keep whole. Known limitation, see report Section 5.6.",
+    "text": "Twi-Akan kasa yɛ fɛ.",
+    "gold_tokens": [
+      "Twi-Akan",
+      "kasa",
+      "yɛ",
+      "fɛ",
+      "."
+    ]
+  },
+  {
+    "id": "E3",
+    "note": "abbreviation with a period should not be merged with the next sentence's punctuation",
+    "text": "Dr. Mensah kɔɔ ayaresabea.",
+    "gold_tokens": [
+      "Dr",
+      ".",
+      "Mensah",
+      "kɔɔ",
+      "ayaresabea",
+      "."
+    ]
+  },
+  {
+    "id": "E4",
+    "note": "quoted speech - quotation marks separated as their own tokens",
+    "text": "\"Me pɛ sɛ mekɔ,\" ɔkae.",
+    "gold_tokens": [
+      "\"",
+      "Me",
+      "pɛ",
+      "sɛ",
+      "mekɔ",
+      ",",
+      "\"",
+      "ɔkae",
+      "."
+    ]
+  },
+  {
+    "id": "E5",
+    "note": "multiple exclamation marks each become a separate token",
+    "text": "Ɛyɛ nwonwa!!!",
+    "gold_tokens": [
+      "Ɛyɛ",
+      "nwonwa",
+      "!",
+      "!",
+      "!"
+    ]
+  },
+  {
+    "id": "E6",
+    "note": "question mark preserved, Twi vowel ɛ preserved inside word",
+    "text": "Wobɛba anɔpa yi?",
+    "gold_tokens": [
+      "Wobɛba",
+      "anɔpa",
+      "yi",
+      "?"
+    ]
+  },
+  {
+    "id": "E7",
+    "note": "number followed directly by punctuation",
+    "text": "Ɔwɔ mfe 25.",
+    "gold_tokens": [
+      "Ɔwɔ",
+      "mfe",
+      "25",
+      "."
+    ]
+  },
+  {
+    "id": "E8",
+    "note": "semicolon as separate token, Twi capital letters Ɔ/Ɛ preserved",
+    "text": "Ɔne Ɛkɔ kɔɔ sukuu; wɔsan bae.",
+    "gold_tokens": [
+      "Ɔne",
+      "Ɛkɔ",
+      "kɔɔ",
+      "sukuu",
+      ";",
+      "wɔsan",
+      "bae",
+      "."
+    ]
+  },
+  {
+    "id": "E9",
+    "note": "colon as separate token",
+    "text": "Nneɛma yi ho hia: aduan, nsuo, ne ntoma.",
+    "gold_tokens": [
+      "Nneɛma",
+      "yi",
+      "ho",
+      "hia",
+      ":",
+      "aduan",
+      ",",
+      "nsuo",
+      ",",
+      "ne",
+      "ntoma",
+      "."
+    ]
+  },
+  {
+    "id": "E10",
+    "note": "two full sentences in one string; period is a boundary token but is not merged into a word",
+    "text": "Me din de Kofi. Ɔkɔ sukuu.",
+    "gold_tokens": [
+      "Me",
+      "din",
+      "de",
+      "Kofi",
+      ".",
+      "Ɔkɔ",
+      "sukuu",
+      "."
+    ]
+  },
+  {
+    "id": "E11",
+    "note": "parentheses each become their own token",
+    "text": "Ɔbaa no (Ama) baa fie.",
+    "gold_tokens": [
+      "Ɔbaa",
+      "no",
+      "(",
+      "Ama",
+      ")",
+      "baa",
+      "fie",
+      "."
+    ]
+  },
+  {
+    "id": "E12",
+    "note": "number with no following punctuation stays whole and standalone",
+    "text": "Sukuu no wɔ akyerɛkyerɛfo 40",
+    "gold_tokens": [
+      "Sukuu",
+      "no",
+      "wɔ",
+      "akyerɛkyerɛfo",
+      "40"
+    ]
+  },
+  {
+    "id": "E13",
+    "note": "currency-like token (GH₵) - the ₵ symbol is not in the tokenizer's PUNCTUATION set nor the word-letter set, so it is emitted as its own single-character token rather than fused to the number. Known limitation.",
+    "text": "Ɛbo yɛ GH₵50.",
+    "gold_tokens": [
+      "Ɛbo",
+      "yɛ",
+      "GH₵50",
+      "."
+    ]
+  },
+  {
+    "id": "E14",
+    "note": "single-quote apostrophe inside a word is kept as part of the word, not split off",
+    "text": "Ɔbisaa sɛ wo'n adwuma no.",
+    "gold_tokens": [
+      "Ɔbisaa",
+      "sɛ",
+      "wo'n",
+      "adwuma",
+      "no",
+      "."
+    ]
+  },
+  {
+    "id": "E15",
+    "note": "ellipsis - each period in a run becomes a separate token under Rule 5",
+    "text": "Metwɛn wo...",
+    "gold_tokens": [
+      "Metwɛn",
+      "wo",
+      ".",
+      ".",
+      "."
+    ]
+  },
+  {
+    "id": "E16",
+    "note": "leading capital Ɔ preserved at sentence start, comma as separate token",
+    "text": "Ɔkyena, yɛbɛkɔ dwaso.",
+    "gold_tokens": [
+      "Ɔkyena",
+      ",",
+      "yɛbɛkɔ",
+      "dwaso",
+      "."
+    ]
+  },
+  {
+    "id": "E17",
+    "note": "two-digit and larger numbers both remain single tokens",
+    "text": "Nnipa 1200 na wɔbaa nhyiamu no ase.",
+    "gold_tokens": [
+      "Nnipa",
+      "1200",
+      "na",
+      "wɔbaa",
+      "nhyiamu",
+      "no",
+      "ase",
+      "."
+    ]
+  },
+  {
+    "id": "E18",
+    "note": "question mark directly after a Twi-lettered word",
+    "text": "Wobɛtumi aboa me?",
+    "gold_tokens": [
+      "Wobɛtumi",
+      "aboa",
+      "me",
+      "?"
+    ]
+  },
+  {
+    "id": "E19",
+    "note": "square brackets each become their own token",
+    "text": "Wɔkyerɛɛ no [Ama] sɛ ɔnkɔ.",
+    "gold_tokens": [
+      "Wɔkyerɛɛ",
+      "no",
+      "[",
+      "Ama",
+      "]",
+      "sɛ",
+      "ɔnkɔ",
+      "."
+    ]
+  },
+  {
+    "id": "E20",
+    "note": "em dash used as a pause - kept as its own token, matches Rule 2",
+    "text": "Ɔkɔɔ fie — nanso wansan amma.",
+    "gold_tokens": [
+      "Ɔkɔɔ",
+      "fie",
+      "—",
+      "nanso",
+      "wansan",
+      "amma",
+      "."
+    ]
+  }
+]
