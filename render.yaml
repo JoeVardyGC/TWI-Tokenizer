@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: twi-tokenizer
+    env: python
+    plan: free
+    buildCommand: echo "Zero dependencies required"
+    startCommand: python3 api/app.py
+    envVars:
+      - key: PORT
+        value: 10000
